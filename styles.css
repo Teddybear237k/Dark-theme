@@ -26,10 +26,10 @@ input {
 }
 
 :root {
-  --navy-850: hsl(217, 28%, 15%);
-  --navy-900: hsl(218, 28%, 13%);
-  --navy-950: hsl(216, 53%, 9%);
-  --navy-800: hsl(219, 30%, 18%);
+  --navy-950: hsl(218, 28%, 7%);
+  --navy-900: hsl(218, 28%, 11%);
+  --navy-850: hsl(218, 31%, 15%);
+  --navy-800: hsl(219, 30%, 19%);
 
   --teal-200: hsl(176, 68%, 64%);
   --cyan-500: hsl(198, 60%, 50%);
@@ -136,6 +136,7 @@ h3 {
 .intro {
   padding: 2rem 0 5rem;
   text-align: center;
+  background-color: var(--navy-900);
 }
 
 .intro__wrapper {
@@ -157,7 +158,19 @@ h3 {
 
 .features {
   background-color: var(--navy-900);
-  padding-bottom: 5rem;
+  background-image: url("images/bg-curvy-mobile.svg");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: calc(100% + 3rem) auto;
+  padding: 7rem 0 5rem;
+}
+
+@media (min-width: 900px) {
+  .features {
+    background-image: url("images/bg-curvy-desktop.svg");
+    background-size: 115% auto;
+    background-position: bottom center;
+  }
 }
 
 .features__grid {
@@ -190,6 +203,7 @@ h3 {
 
 .productive {
   padding: 2rem 0 5rem;
+  background-color: var(--navy-900);
 }
 
 .productive__wrapper {
@@ -279,15 +293,18 @@ h3 {
 .cta {
   background: linear-gradient(
     to bottom,
-    var(--navy-900) 50%,
-    var(--navy-950) 50%
+    var(--navy-900) 57%,
+    var(--navy-950) 43%
   );
-  padding: 4.5rem 0;
+  padding: 6rem 0 7.5rem;
+  position: relative;
 }
 
 .cta__card {
   max-width: 630px;
-  margin: 0 auto;
+  margin: 0 auto -5rem;
+  position: relative;
+  z-index: 1;
   background-color: var(--navy-850);
   border-radius: 12px;
   padding: 3rem 1.7rem;
@@ -328,8 +345,17 @@ h3 {
   outline: 2px solid var(--teal-200);
 }
 
-.cta__field input.invalid {
+.cta__form:has(input:invalid) .cta__field input {
   outline: 2px solid var(--red-500);
+}
+
+.cta__field input:invalid:not(:placeholder-shown) + .cta__error::before {
+  content: "Please enter a valid email address.";
+  display: block;
+}
+
+.cta__field input:valid + .cta__error::before {
+  content: "";
 }
 
 .cta__error {
@@ -338,7 +364,6 @@ h3 {
   margin-top: 0.4rem;
   min-height: 1rem;
 }
-
 .cta .btn--gradient {
   width: 100%;
 }
@@ -472,30 +497,21 @@ h3 {
 
   .footer__wrapper {
     display: grid;
-    grid-template-columns: minmax(260px, 1fr) auto auto;
-    grid-template-areas:
-      "logo   logo   logo"
-      "contact links socials";
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     column-gap: 3rem;
     row-gap: 2.5rem;
     align-items: start;
   }
 
-  .footer__logo {
-    grid-area: logo;
-  }
   .footer__contact {
-    grid-area: contact;
     flex-direction: row;
     gap: 3rem;
   }
   .footer__links {
-    grid-area: links;
     flex-direction: row;
     gap: 3rem;
   }
   .footer__socials {
-    grid-area: socials;
     align-self: start;
   }
 }
@@ -551,5 +567,21 @@ h3 {
 
   .cta h2 {
     font-size: 1.8rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .features {
+    background-image: url("images/bg-curvy-desktop.svg");
+    background-size: contain;
+    background-position: top center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--gradient,
+  .link-arrow,
+  .footer__socials a {
+    transition: none !important;
   }
 }
