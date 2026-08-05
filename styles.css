@@ -349,11 +349,7 @@ h3 {
   outline: 2px solid var(--red-500);
 }
 
-.cta__field input:invalid:not(:placeholder-shown) + .cta__error::before {
-  content: "Please enter a valid email address.";
-  display: block;
-}
-
+  .cta__field input:invalid + .cta__error::before {
 .cta__field input:valid + .cta__error::before {
   content: "";
 }
